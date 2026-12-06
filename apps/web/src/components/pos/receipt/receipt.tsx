@@ -1,5 +1,6 @@
 'use client';
 
+import { API_BASE } from '@/lib/api';
 import {
   type ReceiptConfig,
   type ReceiptData,
@@ -12,7 +13,6 @@ import {
   getMaxChars,
   getPaymentLabel,
   padLeft,
-  padRight,
   wrapText,
 } from './receipt-utils';
 import './receipt-styles.css';
@@ -61,35 +61,25 @@ export function Receipt({ config, data }: ReceiptProps) {
       {/* Items */}
       <div className="receipt-items">
         {data.items.map((item, idx) => {
-          const nameLines = wrapText(item.productName, W - 12);
+          const nameLines = wrapText(item.productName, W);
           return (
             <div key={idx} className="receipt-item">
-              <div className="receipt-item-row">
+              <div className="receipt-item-head">
                 <span className="receipt-item-qty-price">
-                  {padRight(formatQty(item.qty), 6)}
-                  {padLeft(formatCurrency(item.unitPrice), 6)}
+                  {formatQty(item.qty)} x {formatCurrency(item.unitPrice)}
                 </span>
-                <span className="receipt-item-name">{padRight(nameLines[0] ?? '', W - 14)}</span>
-                <span className="receipt-item-qty-price">
-                  {padLeft(formatCurrency(item.total), 8)}
-                </span>
+                <span className="receipt-item-total">{formatCurrency(item.total)}</span>
               </div>
-              {nameLines.slice(1).map((line, j) => (
-                <div key={j} className="receipt-item-sub">
-                  {'                    '}
+              {nameLines.map((line, j) => (
+                <div key={j} className="receipt-item-name">
                   {line}
                 </div>
               ))}
-              {item.productSku && (
-                <div className="receipt-item-sub">
-                  {'                    '}
-                  SKU: {item.productSku}
-                </div>
-              )}
+              {item.productSku && <div className="receipt-item-sub">SKU: {item.productSku}</div>}
               {item.barcode && (
                 <div className="receipt-barcode">
                   <img
-                    src={`/api/v1/codes/barcode/ean13/${encodeURIComponent(item.barcode)}`}
+                    src={`${API_BASE}/codes/generate/barcode/${encodeURIComponent(item.barcode)}`}
                     alt={`EAN-13 ${item.barcode}`}
                     height={30}
                     style={{ display: 'block', margin: '0 auto' }}
@@ -161,7 +151,7 @@ export function Receipt({ config, data }: ReceiptProps) {
       <div className="receipt-qr">
         {data.numberSeq > 0 && (
           <img
-            src={`/api/v1/codes/qr/${encodeURIComponent(formatSeqNumber(data.numberSeq))}`}
+            src={`${API_BASE}/codes/generate/qr/${encodeURIComponent(formatSeqNumber(data.numberSeq))}`}
             alt={`QR ${formatSeqNumber(data.numberSeq)}`}
             width={config.width === '80mm' ? 100 : 80}
             height={config.width === '80mm' ? 100 : 80}

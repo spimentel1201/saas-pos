@@ -69,22 +69,27 @@
   margin-bottom: 3px;
 }
 
-.receipt-item-row {
+/* Una línea para cantidad/precio/total y otra para el nombre: en 58mm una
+   sola fila con tres columnas cortaba el producto y pegaba los importes. */
+.receipt-item-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-}
-
-.receipt-item-name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  gap: 2mm;
 }
 
 .receipt-item-qty-price {
   flex-shrink: 0;
-  margin-left: 2mm;
+}
+
+.receipt-item-total {
+  flex-shrink: 0;
+  font-weight: bold;
+}
+
+.receipt-item-name {
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .receipt-item-sub {
