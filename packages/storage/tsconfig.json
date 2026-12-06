@@ -4,7 +4,12 @@
     "outDir": "dist",
     "rootDir": "src",
     "noEmit": false,
-    "declaration": true
+    "declaration": true,
+    "baseUrl": ".",
+    "paths": {
+      "@pos/types": ["../types/dist/index.d.ts"],
+      "@pos/types/*": ["../types/dist/*"]
+    }
   },
   "include": ["src/**/*.ts"]
 }

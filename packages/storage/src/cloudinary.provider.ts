@@ -1,6 +1,6 @@
-﻿import type { SignOpts, TransformOpts } from '@pos/types';
+﻿import type { TransformOpts } from '@pos/types';
 import { v2 as cloudinary } from 'cloudinary';
-import type { StorageProvider, UploadOpts, UploadResult } from './storage-provider.js';
+import type { SignOpts, StorageProvider, UploadOpts, UploadResult } from './storage-provider.js';
 
 /**
  * CloudinaryProvider - implementacion de StorageProvider sobre Cloudinary.
