@@ -15,6 +15,7 @@ coverage/
 .turbo/
 
 # env / secrets
+.opencode/opencode.json
 .env
 .env.local
 .env.*.local
