@@ -4,73 +4,82 @@
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 222 47% 11%;
+    /* Paleta de marca: papel crema, tinta teal, acento oro y lila secundario.
+       La landing la re-define dentro de .landing-page con los mismos valores. */
+    --background: 48 22% 94%;
+    --foreground: 186 48% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 186 48% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 221 83% 53%;
+    --popover-foreground: 186 48% 12%;
+    --primary: 188 58% 14%;
     --primary-foreground: 0 0% 100%;
-    /* Fondo sólido de los botones primarios. Blanco sobre --primary da 5.77:1 en claro,
-       pero en oscuro --primary sube a 60% de luz y cae a 3.64:1 (AA pide 4.5 a 14px).
-       No se arregla bajando --primary: el texto en --primary sobre --background necesita
-       lo contrario y las dos restricciones se contradicen con un solo token. */
-    --primary-cta: 221 83% 50%;
-    --primary-cta-hover: 221 83% 44%;
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 220 14% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 142 76% 36%;
+    /* Botones sólidos: teal con blanco (13.69:1). En dark se invierte a oro
+       con tinta teal para no perder contraste. */
+    --primary-cta: 188 58% 14%;
+    --primary-cta-hover: 188 58% 10%;
+    --secondary: 249 70% 87%;
+    --secondary-foreground: 246 45% 18%;
+    --muted: 48 16% 89%;
+    --muted-foreground: 168 6% 42%;
+    --accent: 49 47% 30%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
+    --destructive: 0 70% 48%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 221 83% 53%;
+    --border: 48 18% 86%;
+    --input: 48 18% 86%;
+    --ring: 188 58% 14%;
     --radius: 0.5rem;
-    --chart-1: 221 83% 53%;
-    --chart-2: 142 76% 36%;
-    --chart-3: 38 92% 50%;
-    --chart-4: 0 84% 60%;
-    --chart-5: 187 100% 50%;
-    --chart-6: 263 70% 50%;
-    --chart-7: 48 96% 53%;
+    --chart-1: 188 58% 14%;
+    --chart-2: 49 47% 30%;
+    --chart-3: 249 60% 76%;
+    --chart-4: 152 55% 38%;
+    --chart-5: 35 80% 45%;
+    --chart-6: 260 45% 55%;
+    --chart-7: 0 70% 50%;
+    --brand-deep: hsl(188 63% 13%);
+    --brand-deep-ink: hsl(100 13% 94%);
+    --brand-deep-muted: hsl(171 11% 64%);
+    --brand-gold: #7a6924;
+    --brand-lilac: hsl(249 70% 87%);
+    --brand-lilac-ink: hsl(246 45% 18%);
   }
 
   .dark {
-    --background: 222 47% 6.5%;
-    --foreground: 215 20% 90%;
-    --card: 222 33% 10%;
-    --card-foreground: 215 20% 90%;
-    --popover: 222 33% 10%;
-    --popover-foreground: 215 20% 90%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-    /* Versión oscura: 6.00:1 de blanco sobre el fondo (4.87:1 al pasar el cursor).
-       --primary se queda en 60% porque el texto en --primary sobre --background sí lo
-       necesita claro; solo el fondo sólido se oscurece. */
-    --primary-cta: 217 91% 45%;
-    --primary-cta-hover: 217 91% 51%;
-    --secondary: 222 33% 12%;
-    --secondary-foreground: 215 20% 90%;
-    --muted: 222 33% 12%;
-    --muted-foreground: 215 16% 55%;
-    --accent: 142 71% 45%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 72% 51%;
+    --background: 188 58% 11%;
+    --foreground: 100 13% 94%;
+    --card: 188 45% 14%;
+    --card-foreground: 100 13% 94%;
+    --popover: 188 45% 14%;
+    --popover-foreground: 100 13% 94%;
+    --primary: 49 60% 65%;
+    --primary-foreground: 188 60% 8%;
+    --primary-cta: 49 55% 58%;
+    --primary-cta-hover: 49 55% 52%;
+    --secondary: 249 30% 35%;
+    --secondary-foreground: 100 13% 94%;
+    --muted: 188 35% 16%;
+    --muted-foreground: 171 11% 65%;
+    --accent: 188 35% 22%;
+    --accent-foreground: 100 13% 94%;
+    --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 217 91% 60%;
-    --chart-1: 217 91% 60%;
-    --chart-2: 142 71% 45%;
-    --chart-3: 38 92% 50%;
-    --chart-4: 0 72% 51%;
-    --chart-5: 187 100% 50%;
-    --chart-6: 263 70% 50%;
-    --chart-7: 48 96% 53%;
+    --border: 188 20% 24%;
+    --input: 188 20% 24%;
+    --ring: 49 55% 58%;
+    --chart-1: 49 60% 65%;
+    --chart-2: 188 50% 48%;
+    --chart-3: 249 45% 72%;
+    --chart-4: 152 45% 52%;
+    --chart-5: 35 75% 55%;
+    --chart-6: 260 40% 65%;
+    --chart-7: 0 72% 60%;
+    --brand-deep: hsl(188 70% 8%);
+    --brand-deep-ink: hsl(100 13% 94%);
+    --brand-deep-muted: hsl(171 11% 68%);
+    --brand-gold: hsl(49 60% 65%);
+    --brand-lilac: hsl(249 35% 32%);
+    --brand-lilac-ink: hsl(100 13% 94%);
   }
 }
 
@@ -90,116 +99,16 @@
     border-color: hsl(var(--border));
   }
 
-  /* Movimiento: nunca transiciona todo el documento (retardo global en cada reflow). */
+  /* Only spatial motion is damped. Colour transitions stay enabled and nothing
+     is left stuck at opacity:0 when JS/WAAPI animations do not run. */
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
+    html:has(.landing-page) {
+      scroll-behavior: auto;
     }
   }
 }
 
-/* Modo claro de la landing: menos blanco.
-   El token global es casi blanco (:root --background: 0 0% 98% con tarjetas
-   0 0% 100%, brillo 228/255) y aquí se pide reducirlo. Va FUERA de @layer para
-   que gane sobre :root, y scopeado con :has(.landing) para no tocar la app.
-   --muted-foreground y --primary se bajan de paso: con un fondo más oscuro,
-   los valores globales caían a 4.0:1 y 4.2:1 (fallo AA). */
-:root:not(.dark):has(.landing) {
-  --background: 220 16% 92%;
-  --card: 220 16% 97%;
-  --popover: 220 16% 97%;
-  --secondary: 220 14% 93%;
-  --muted: 220 14% 93%;
-  --muted-foreground: 215 16% 40%;
-  --border: 220 13% 86%;
-  --primary: 221 83% 50%;
-  --ring: 221 83% 50%;
-}
-
-/* Escala tipográfica de la landing. Fuera de @layer para ganar sobre las reglas
-   globales de @layer base sin tocar la app: el h1 sube de 40px a 42px y el h2
-   baja de 36px a 26px, así el ratio pasa de 1.11:1 a 1.6:1. Ahí estaba la
-   jerarquía plana: seis secciones gritando casi como el titular.
-   El h1 no sube más de 42px porque con el split 7/5 la columna mide ~662px y
-   "Tu punto de venta en la nube." son 29 caracteres en bold 800 con tracking
-   -0.03em; ~45px es el techo antes de romper las dos líneas del titular. */
-.landing h1 {
-  font-size: clamp(2.25rem, 3.8vw, 2.625rem);
-}
-
-.landing h2 {
-  font-size: clamp(1.375rem, 2.2vw, 1.625rem);
-}
-
-/* Navegación por anclas de la cabecera. Scopeado con :has para no afectar al
-   resto de rutas; el guard de prefers-reduced-motion de más abajo ya fuerza
-   scroll-behavior: auto !important. */
-html:has(.landing) {
-  scroll-behavior: smooth;
-}
-
-/* Aurora del hero (WebGL crudo, montado desde page.tsx).
-   La MÁSCARA es la garantía de contraste: en desktop apaga el canvas bajo la
-   columna de texto del split 7/5, así el H1 y las cifras quedan sobre fondo
-   sólido y el ratio AA no se mueve. En móvil el texto ocupa el alto, así que
-   la máscara gira a vertical y el degradado solo asoma bajo la captura.
-   pointer-events: none (y heredado por el canvas) para no tapar los CTA. */
-.aurora-wrap {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 34%, #000 62%);
-  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 34%, #000 62%);
-}
-
-@media (max-width: 1023px) {
-  .aurora-wrap {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 52%, #000 88%);
-    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 52%, #000 88%);
-  }
-}
-
-.aurora {
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-/* Sin WebGL (o shader que no compila): el mismo degradado en CSS, estático. */
-.aurora[data-fallback="true"] {
-  background: radial-gradient(58% 70% at 78% 28%, hsl(var(--primary) / 0.28), transparent 70%),
-    radial-gradient(48% 60% at 94% 82%, hsl(263 70% 50% / 0.2), transparent 72%);
-}
-
-@layer components {
-  .card {
-    border-radius: 0.75rem;
-    background: hsl(var(--card));
-    padding: 1.5rem;
-  }
-
-  .card h3 {
-    margin: 0 0 0.5rem;
-    font-size: 1.125rem;
-    font-weight: 600;
-  }
-
-  .card p {
-    margin: 0;
-    font-size: 0.95rem;
-    color: hsl(var(--muted-foreground));
-  }
-}
-
 @layer base {
-  /* Escala fluida (AGENTS.md: usar clamp(), no tamaños fijos). */
   h1 {
     font-size: clamp(2rem, 3.6vw, 2.5rem);
     line-height: 1.08;
@@ -230,57 +139,881 @@ html:has(.landing) {
   }
 }
 
-/* El movimiento de la landing lo gestiona Motion (motion/react) con useReducedMotion().
-   Se eliminaron fade-up / slide-in / scale-in / pulse-glow / float: tres de ellos eran
-   bucles infinitos sin motivo y ninguno respetaba prefers-reduced-motion. */
-
-/* `.reveal { opacity: 0 }` se eliminó: dejaba la sección invisible si el JS no corría.
-   Motion oculta con estilos inline, así que si no hay JS tampoco hay React renderizado. */
-
-/* Plan destacado: es el único borde azul de la sección de precios. */
-.pricing-highlight {
-  position: relative;
-  border: 2px solid hsl(var(--primary));
-  box-shadow: 0 8px 32px hsl(var(--primary) / 0.15);
+/* Landing brand palette, scoped so the app behind it keeps its own tokens.
+   Cream paper + deep teal ink + olive gold + lilac, adapted from 21st.dev
+   "Treasury Management Fintech Landing Page" (MIT, kedhareswer). */
+.landing-page {
+  --background: 48 22% 94%;
+  --foreground: 186 48% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 186 48% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 186 48% 12%;
+  --muted: 48 16% 89%;
+  --muted-foreground: 168 6% 42%;
+  --border: 48 18% 86%;
+  --input: 48 18% 86%;
+  --primary: 49 47% 37%;
+  --primary-foreground: 0 0% 100%;
+  --primary-cta: 188 58% 14%;
+  --primary-cta-hover: 188 58% 10%;
+  --secondary: 249 70% 87%;
+  --secondary-foreground: 246 45% 18%;
+  --accent: 188 58% 14%;
+  --accent-foreground: 0 0% 100%;
+  --ring: 188 58% 14%;
+  --destructive: 0 70% 48%;
+  /* Oro oscurecido: #8c7b33 daba 3.81:1 sobre crema (fallo AA en texto de 12px). */
+  --lp-gold: #7a6924;
+  --lp-deep: hsl(188 63% 13%);
+  --lp-deep-ink: hsl(100 13% 94%);
+  --lp-deep-muted: hsl(171 11% 64%);
+  --lp-lilac: hsl(249 70% 87%);
+  --lp-lilac-ink: hsl(246 45% 18%);
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
 }
 
-.pricing-highlight::before {
-  content: "";
+.dark .landing-page {
+  --background: 188 58% 11%;
+  --foreground: 100 13% 94%;
+  --card: 188 45% 14%;
+  --card-foreground: 100 13% 94%;
+  --popover: 188 45% 14%;
+  --popover-foreground: 100 13% 94%;
+  --muted: 188 35% 16%;
+  --muted-foreground: 171 11% 65%;
+  --border: 188 20% 24%;
+  --input: 188 20% 24%;
+  --primary: 49 55% 58%;
+  --primary-foreground: 188 60% 8%;
+  --primary-cta: 49 55% 58%;
+  --primary-cta-hover: 49 55% 52%;
+  --secondary: 249 30% 35%;
+  --secondary-foreground: 100 13% 94%;
+  --accent: 188 35% 22%;
+  --accent-foreground: 100 13% 94%;
+  --ring: 49 55% 58%;
+  --destructive: 0 72% 55%;
+  --lp-gold: hsl(49 60% 65%);
+  --lp-deep: hsl(188 70% 8%);
+  --lp-deep-ink: hsl(100 13% 94%);
+  --lp-deep-muted: hsl(171 11% 68%);
+  --lp-lilac: hsl(249 35% 32%);
+  --lp-lilac-ink: hsl(100 13% 94%);
+}
+
+.landing-page h1 {
+  font-size: clamp(2.375rem, 5vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.landing-page h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.landing-page p {
+  font-size: 1rem;
+  max-width: 62ch;
+}
+
+html:has(.landing-page) {
+  scroll-behavior: smooth;
+}
+
+.lp-header {
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--background) / 0.86);
+  backdrop-filter: blur(12px);
+}
+
+.lp-progress {
   position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, hsl(var(--primary) / 0.1), transparent 50%);
-  pointer-events: none;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--lp-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
 }
 
-/* Cierre: azul fijo y profundo en vez del token --primary. El token cambia de brillo
-   según el tema (#2563eb en claro, #3c83f6 en oscuro) y sobre el segundo la línea de
-   texto blanco caía a 3.6:1 (fallo AA). Ambos extremos quedan por encima de 5.5:1. */
-.cta-gradient {
-  background: linear-gradient(135deg, hsl(217 91% 45%), hsl(221 83% 35%));
+/* Decorative scroll progress. Progressive enhancement: no fallback in browsers
+   without scroll timelines, and no animation at all under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes lp-progress {
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .lp-progress {
+      animation: lp-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+.lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: hsl(var(--foreground));
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+
+.lp-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--primary-cta));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.lp-nav-link {
+  border-bottom: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  transition: color 0.15s ease;
+}
+
+.lp-nav-link:hover {
+  color: hsl(var(--foreground));
+}
+
+.lp-eyebrow {
+  color: var(--lp-gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lp-eyebrow-light {
+  color: hsl(49 60% 68%);
+}
+
+.lp-accent-word {
+  color: var(--lp-gold);
+}
+
+.lp-hero {
   position: relative;
   overflow: hidden;
+  background: radial-gradient(60% 55% at 50% 0%, hsl(49 60% 70% / 0.14), transparent 70%);
 }
 
-.cta-gradient::before {
+.lp-hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 30% 50%, hsl(0 0% 100% / 0.06), transparent 60%);
+  background-image: linear-gradient(to right, hsl(var(--border) / 0.7) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 68%);
+  mask-image: linear-gradient(to bottom, #000, transparent 68%);
   pointer-events: none;
 }
 
-/* Marco de la captura real del producto (reemplaza al mockup hecho con <div>). */
-.shot-frame {
-  border: 1px solid hsl(var(--border));
-  border-radius: 0.75rem;
-  overflow: hidden;
-  background: hsl(var(--card));
-  box-shadow: 0 28px 64px -28px hsl(var(--primary) / 0.3), 0 12px 32px -18px hsl(0 0% 0% / 0.35);
+.lp-hero > * {
+  position: relative;
+  z-index: 1;
 }
 
-.dark .shot-frame {
-  box-shadow: 0 28px 64px -28px hsl(var(--primary) / 0.35), 0 12px 32px -18px hsl(0 0% 0% / 0.65);
+.lp-trust {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+}
+
+.lp-trust svg {
+  color: var(--lp-gold);
+}
+
+.lp-shot {
+  position: relative;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  overflow: hidden;
+  background: hsl(var(--card));
+  box-shadow: 0 30px 60px -35px hsl(188 58% 14% / 0.45), 0 8px 24px -18px hsl(0 0% 0% / 0.3);
+}
+
+.lp-shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.lp-shot-bar span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: hsl(var(--border));
+}
+
+.lp-shot-bar p {
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+
+.lp-float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  background: hsl(var(--card));
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px -18px hsl(0 0% 0% / 0.45);
+}
+
+.lp-float-left {
+  left: 1.5rem;
+  bottom: 2.5rem;
+}
+
+.lp-float-right {
+  right: 1.5rem;
+  top: 5rem;
+}
+
+.lp-float-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: hsl(142 60% 40%);
+}
+
+.lp-caption {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+}
+
+@media (max-width: 767px) {
+  .lp-float {
+    display: none;
+  }
+}
+
+.lp-statement {
+  border-top: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.lp-metric {
+  border-top: 2px solid hsl(var(--foreground));
+  padding-top: 1rem;
+}
+
+.lp-metric-value {
+  color: hsl(var(--foreground));
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.lp-metric-label {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.lp-panel {
+  background: hsl(var(--muted));
+  border: 1px solid hsl(var(--border));
+}
+
+.lp-panel p {
+  color: hsl(var(--foreground));
+}
+
+.lp-danger {
+  color: hsl(var(--destructive));
+}
+
+.lp-feature-group {
+  background: hsl(var(--card));
+}
+
+.lp-feature-group:nth-child(2) {
+  background: hsl(var(--muted));
+}
+
+.lp-feature-icon {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.lp-muted {
+  color: hsl(var(--muted-foreground));
+}
+
+.lp-steps-line {
+  position: absolute;
+  top: 1.75rem;
+  left: 0;
+  right: 0;
+  background: hsl(var(--border));
+}
+
+.lp-step-icon {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+
+.lp-step-number {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--lp-gold);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+.lp-pricing {
+  background: var(--lp-deep);
+  color: var(--lp-deep-ink);
+}
+
+.lp-pricing h2,
+.lp-pricing h3 {
+  color: var(--lp-deep-ink);
+}
+
+.lp-pricing p {
+  color: var(--lp-deep-muted);
+}
+
+.lp-plan {
+  background: hsl(188 40% 17%);
+  border-color: hsl(188 25% 28%);
+  color: var(--lp-deep-ink);
+}
+
+.lp-plan-highlight {
+  background: var(--lp-lilac);
+  border-color: var(--lp-lilac);
+  color: var(--lp-lilac-ink);
+}
+
+.lp-plan-highlight h3,
+.lp-plan-highlight .lp-plan-price,
+.lp-plan-highlight .lp-plan-desc,
+.lp-plan-highlight li {
+  color: var(--lp-lilac-ink);
+}
+
+.lp-plan-badge {
+  background: hsl(49 50% 60% / 0.18);
+  color: hsl(49 65% 74%);
+}
+
+.lp-plan-highlight .lp-plan-badge {
+  color: hsl(49 47% 32%);
+}
+
+.lp-plan-period {
+  opacity: 0.7;
+}
+
+.lp-plan-desc {
+  color: var(--lp-deep-muted);
+}
+
+.lp-plan-check {
+  color: var(--lp-gold);
+}
+
+/* Outline buttons inherit the light text of the dark pricing block; force the
+   deep ink so the label stays legible on the cream button surface. */
+.lp-plan .btn-press {
+  color: hsl(188 63% 13%);
+}
+
+.lp-plan-highlight .btn-press {
+  color: var(--lp-lilac-ink);
+}
+
+.lp-faq {
+  border-top: 1px solid hsl(var(--border));
+}
+
+.lp-faq-item {
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.lp-faq-item summary {
+  list-style: none;
+  color: hsl(var(--foreground));
+}
+
+.lp-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq-item summary::after {
+  content: "+";
+  float: right;
+  color: var(--lp-gold);
+}
+
+.lp-faq-item[open] summary::after {
+  content: "−";
+}
+
+.lp-faq p {
+  color: hsl(var(--muted-foreground));
+}
+
+.lp-cta {
+  --glow-x: 50%;
+  --glow-y: 50%;
+  position: relative;
+  overflow: hidden;
+  background: var(--lp-deep);
+  color: var(--lp-deep-ink);
+}
+
+.lp-cta h2 {
+  color: var(--lp-deep-ink);
+}
+
+.lp-cta p {
+  color: var(--lp-deep-muted);
+}
+
+.lp-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      30rem 22rem at var(--glow-x) var(--glow-y),
+      hsl(49 60% 60% / 0.22),
+      transparent 70%
+    ), radial-gradient(20rem 18rem at 85% 20%, hsl(249 70% 70% / 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.lp-cta > * {
+  position: relative;
+  z-index: 1;
+}
+
+.lp-cta-button {
+  background: var(--lp-lilac) !important;
+  color: var(--lp-lilac-ink) !important;
+}
+
+.lp-footer {
+  border-top: 1px solid hsl(var(--border));
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.lp-footer-title {
+  color: hsl(var(--foreground));
+}
+
+.lp-footer-link {
+  color: hsl(var(--muted-foreground));
+  transition: color 0.15s ease;
+}
+
+.lp-footer-link:hover {
+  color: hsl(var(--foreground));
+}
+
+.lp-footer-bottom {
+  border-color: hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+}
+
+/* App shell: rail teal profundo, superficies de papel y acento oro. */
+.app-shell-root {
+  background: hsl(var(--background));
+}
+
+.app-side {
+  background: var(--brand-deep);
+  color: var(--brand-deep-ink);
+  border-right: 1px solid hsl(188 25% 20%);
+}
+
+.app-side .border-t {
+  border-color: hsl(188 25% 22%);
+}
+
+.app-side-brand {
+  color: var(--brand-deep-ink);
+}
+
+.app-side-mark {
+  background: var(--brand-gold);
+  color: hsl(188 63% 13%);
+}
+
+.app-nav-label {
+  color: hsl(171 15% 62%);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.app-nav-item {
+  border-left: 2px solid transparent;
+  border-radius: 0.5rem;
+  color: var(--brand-deep-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-nav-item:hover {
+  background: hsl(188 30% 18%);
+  color: var(--brand-deep-ink);
+}
+
+.app-nav-active,
+.app-nav-active:hover {
+  background: hsl(49 47% 30% / 0.22);
+  border-left-color: var(--brand-gold);
+  color: hsl(49 60% 72%);
+  font-weight: 700;
+}
+
+.app-side-user {
+  color: var(--brand-deep-muted);
+}
+
+.app-topbar {
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+}
+
+.app-avatar {
+  background: var(--brand-lilac);
+  color: var(--brand-lilac-ink);
+}
+
+.app-dashboard h1 {
+  font-size: clamp(1.75rem, 2.5vw, 2.125rem);
+  letter-spacing: -0.035em;
+}
+
+.app-dashboard-eyebrow {
+  color: var(--brand-gold);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.app-kpi-good {
+  background: hsl(152 55% 38% / 0.12);
+  color: hsl(152 55% 32%);
+}
+
+.app-kpi-gold {
+  background: hsl(49 47% 30% / 0.12);
+  color: var(--brand-gold);
+}
+
+.app-kpi-lilac {
+  background: hsl(249 60% 76% / 0.3);
+  color: hsl(249 45% 35%);
+}
+
+.dark .app-kpi-good {
+  color: hsl(152 45% 62%);
+}
+
+.dark .app-kpi-lilac {
+  color: hsl(249 45% 78%);
+}
+
+/* 404: misma voz que la landing, sin dependencias nuevas. */
+.not-found-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2rem 1.25rem;
+  background: radial-gradient(60% 55% at 50% 0%, hsl(49 47% 30% / 0.1), transparent 70%),
+    hsl(var(--background));
+}
+
+.not-found-card {
+  width: 100%;
+  max-width: 34rem;
+  text-align: center;
+}
+
+.not-found-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: hsl(var(--foreground));
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.not-found-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--primary-cta));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.875rem;
+}
+
+.not-found-code {
+  margin-top: 2.5rem;
+  color: var(--brand-gold);
+  font-size: clamp(5rem, 14vw, 9rem);
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  line-height: 1;
+}
+
+.not-found-card h1 {
+  margin-top: 1rem;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  letter-spacing: -0.035em;
+}
+
+.not-found-copy {
+  max-width: 30rem;
+  margin: 0.75rem auto 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 1rem;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.not-found-foot {
+  margin-top: 2.5rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Auth: split editorial compartido por login y signup. */
+.auth-shell {
+  min-height: 100vh;
+  background: hsl(var(--background));
+}
+
+.auth-story {
+  position: relative;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 3.5rem;
+  border-right: 1px solid hsl(var(--border));
+  background: radial-gradient(70% 60% at 20% 10%, hsl(49 47% 30% / 0.1), transparent 70%),
+    hsl(var(--background));
+}
+
+.auth-story::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, hsl(var(--border) / 0.7) 1px, transparent 1px);
+  background-size: 110px 100%;
+  -webkit-mask-image: linear-gradient(to right, #000, transparent);
+  mask-image: linear-gradient(to right, #000, transparent);
+  pointer-events: none;
+}
+
+.auth-story-inner {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auth-story-inner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-brand,
+.auth-card-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: hsl(var(--foreground));
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.auth-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--primary-cta));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.auth-story h1 {
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.auth-story-copy > p:not(.auth-eyebrow) {
+  max-width: 30rem;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.auth-eyebrow {
+  color: var(--brand-gold);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.auth-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.auth-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  background: hsl(var(--card) / 0.7);
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.auth-chip-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: var(--brand-gold);
+}
+
+.auth-note {
+  max-width: 26rem;
+  border-top: 2px solid hsl(var(--foreground));
+  padding-top: 1rem;
+}
+
+.auth-note b {
+  font-size: 1rem;
+}
+
+.auth-note p {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+}
+
+.auth-form-side {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2.5rem 1.25rem;
+  background: hsl(var(--card));
+}
+
+.auth-toggle {
+  position: absolute;
+  right: 1.25rem;
+  top: 1.25rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 25rem;
+}
+
+.auth-card-brand {
+  display: flex;
+  margin-bottom: 1.5rem;
+}
+
+.auth-card h2 {
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+}
+
+.auth-card > p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.auth-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.auth-footer a {
+  color: var(--brand-gold);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 1024px) {
+  .auth-shell {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .auth-story {
+    display: flex;
+  }
+
+  .auth-card-brand {
+    display: none;
+  }
 }
 
 /* Feedback táctil al pulsar (§4.5 Interactive UI States). */
@@ -293,7 +1026,7 @@ html:has(.landing) {
   transform: scale(0.98);
 }
 
-/* Cifras: los precios y totales del producto ya van en monoespaciada, la landing sigue esa regla. */
+/* Cifras: monoespaciada con números tabulares, como en el producto. */
 .num {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;

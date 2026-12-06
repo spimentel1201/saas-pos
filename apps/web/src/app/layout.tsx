@@ -63,14 +63,13 @@ export const metadata = {
 };
 
 // Sin maximumScale/userScalable: bloquear el zoom rompe accesibilidad (WCAG 1.4.4).
-// themeColor alineado a los tokens de :root y .dark en globals.css (era #6366f1, que no
-// coincidía con --primary: 221 83% 53%).
+// themeColor alineado a la paleta de marca: crema en claro, teal profundo en oscuro.
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0d14' },
+    { media: '(prefers-color-scheme: light)', color: '#f5f4ee' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b292e' },
   ],
 };
 
@@ -89,7 +88,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <style>{'[style*="opacity:0"]{opacity:1!important;transform:none!important}'}</style>
         </noscript>
         <ServiceWorkerRegistration />
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
           <QueryProvider>{children}</QueryProvider>
         </ThemeProvider>
       </body>
