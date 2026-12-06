@@ -4,62 +4,82 @@
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 222 47% 11%;
+    /* Paleta de marca: papel crema, tinta teal, acento oro y lila secundario.
+       La landing la re-define dentro de .landing-page con los mismos valores. */
+    --background: 48 22% 94%;
+    --foreground: 186 48% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 186 48% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 221 83% 53%;
+    --popover-foreground: 186 48% 12%;
+    --primary: 188 58% 14%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 220 14% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 142 76% 36%;
+    /* Botones sólidos: teal con blanco (13.69:1). En dark se invierte a oro
+       con tinta teal para no perder contraste. */
+    --primary-cta: 188 58% 14%;
+    --primary-cta-hover: 188 58% 10%;
+    --secondary: 249 70% 87%;
+    --secondary-foreground: 246 45% 18%;
+    --muted: 48 16% 89%;
+    --muted-foreground: 168 6% 42%;
+    --accent: 49 47% 30%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
+    --destructive: 0 70% 48%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 221 83% 53%;
+    --border: 48 18% 86%;
+    --input: 48 18% 86%;
+    --ring: 188 58% 14%;
     --radius: 0.5rem;
-    --chart-1: 221 83% 53%;
-    --chart-2: 142 76% 36%;
-    --chart-3: 38 92% 50%;
-    --chart-4: 0 84% 60%;
-    --chart-5: 187 100% 50%;
-    --chart-6: 263 70% 50%;
-    --chart-7: 48 96% 53%;
+    --chart-1: 188 58% 14%;
+    --chart-2: 49 47% 30%;
+    --chart-3: 249 60% 76%;
+    --chart-4: 152 55% 38%;
+    --chart-5: 35 80% 45%;
+    --chart-6: 260 45% 55%;
+    --chart-7: 0 70% 50%;
+    --brand-deep: hsl(188 63% 13%);
+    --brand-deep-ink: hsl(100 13% 94%);
+    --brand-deep-muted: hsl(171 11% 64%);
+    --brand-gold: #7a6924;
+    --brand-lilac: hsl(249 70% 87%);
+    --brand-lilac-ink: hsl(246 45% 18%);
   }
 
   .dark {
-    --background: 222 47% 6.5%;
-    --foreground: 215 20% 90%;
-    --card: 222 33% 10%;
-    --card-foreground: 215 20% 90%;
-    --popover: 222 33% 10%;
-    --popover-foreground: 215 20% 90%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 222 33% 12%;
-    --secondary-foreground: 215 20% 90%;
-    --muted: 222 33% 12%;
-    --muted-foreground: 215 16% 55%;
-    --accent: 142 71% 45%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 72% 51%;
+    --background: 188 58% 11%;
+    --foreground: 100 13% 94%;
+    --card: 188 45% 14%;
+    --card-foreground: 100 13% 94%;
+    --popover: 188 45% 14%;
+    --popover-foreground: 100 13% 94%;
+    --primary: 49 60% 65%;
+    --primary-foreground: 188 60% 8%;
+    --primary-cta: 49 55% 58%;
+    --primary-cta-hover: 49 55% 52%;
+    --secondary: 249 30% 35%;
+    --secondary-foreground: 100 13% 94%;
+    --muted: 188 35% 16%;
+    --muted-foreground: 171 11% 65%;
+    --accent: 188 35% 22%;
+    --accent-foreground: 100 13% 94%;
+    --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 217 91% 60%;
-    --chart-1: 217 91% 60%;
-    --chart-2: 142 71% 45%;
-    --chart-3: 38 92% 50%;
-    --chart-4: 0 72% 51%;
-    --chart-5: 187 100% 50%;
-    --chart-6: 263 70% 50%;
-    --chart-7: 48 96% 53%;
+    --border: 188 20% 24%;
+    --input: 188 20% 24%;
+    --ring: 49 55% 58%;
+    --chart-1: 49 60% 65%;
+    --chart-2: 188 50% 48%;
+    --chart-3: 249 45% 72%;
+    --chart-4: 152 45% 52%;
+    --chart-5: 35 75% 55%;
+    --chart-6: 260 40% 65%;
+    --chart-7: 0 72% 60%;
+    --brand-deep: hsl(188 70% 8%);
+    --brand-deep-ink: hsl(100 13% 94%);
+    --brand-deep-muted: hsl(171 11% 68%);
+    --brand-gold: hsl(49 60% 65%);
+    --brand-lilac: hsl(249 35% 32%);
+    --brand-lilac-ink: hsl(100 13% 94%);
   }
 }
 
@@ -77,60 +97,39 @@
   *::before,
   *::after {
     border-color: hsl(var(--border));
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  }
-}
-
-@layer components {
-  .tag {
-    display: inline-block;
-    border-radius: 9999px;
-    border: 1px solid hsl(var(--border));
-    background: hsl(var(--background));
-    padding: 0.125rem 0.5rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: hsl(var(--muted-foreground));
   }
 
-  .grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  }
-
-  .card {
-    border-radius: 0.75rem;
-    background: hsl(var(--card));
-    padding: 1.5rem;
-  }
-
-  .card h3 {
-    margin: 0 0 0.5rem;
-    font-size: 1.125rem;
-    font-weight: 600;
-  }
-
-  .card p {
-    margin: 0;
-    font-size: 0.95rem;
-    color: hsl(var(--muted-foreground));
+  /* Only spatial motion is damped. Colour transitions stay enabled and nothing
+     is left stuck at opacity:0 when JS/WAAPI animations do not run. */
+  @media (prefers-reduced-motion: reduce) {
+    html:has(.landing-page) {
+      scroll-behavior: auto;
+    }
   }
 }
 
 @layer base {
   h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    letter-spacing: -0.02em;
-    margin: 0 0 1rem;
-    font-weight: 700;
+    font-size: clamp(2rem, 3.6vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin: 0;
+    font-weight: 800;
+    max-width: none;
   }
 
   h2 {
-    font-size: 1.75rem;
-    margin: 2rem 0 1rem;
-    letter-spacing: -0.01em;
-    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0;
+    font-weight: 800;
+    max-width: none;
+  }
+
+  h3 {
+    margin: 0;
+    font-weight: 700;
   }
 
   p {
@@ -140,234 +139,896 @@
   }
 }
 
-/* Landing animations */
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Landing brand palette, scoped so the app behind it keeps its own tokens.
+   Cream paper + deep teal ink + olive gold + lilac, adapted from 21st.dev
+   "Treasury Management Fintech Landing Page" (MIT, kedhareswer). */
+.landing-page {
+  --background: 48 22% 94%;
+  --foreground: 186 48% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 186 48% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 186 48% 12%;
+  --muted: 48 16% 89%;
+  --muted-foreground: 168 6% 42%;
+  --border: 48 18% 86%;
+  --input: 48 18% 86%;
+  --primary: 49 47% 37%;
+  --primary-foreground: 0 0% 100%;
+  --primary-cta: 188 58% 14%;
+  --primary-cta-hover: 188 58% 10%;
+  --secondary: 249 70% 87%;
+  --secondary-foreground: 246 45% 18%;
+  --accent: 188 58% 14%;
+  --accent-foreground: 0 0% 100%;
+  --ring: 188 58% 14%;
+  --destructive: 0 70% 48%;
+  /* Oro oscurecido: #8c7b33 daba 3.81:1 sobre crema (fallo AA en texto de 12px). */
+  --lp-gold: #7a6924;
+  --lp-deep: hsl(188 63% 13%);
+  --lp-deep-ink: hsl(100 13% 94%);
+  --lp-deep-muted: hsl(171 11% 64%);
+  --lp-lilac: hsl(249 70% 87%);
+  --lp-lilac-ink: hsl(246 45% 18%);
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.dark .landing-page {
+  --background: 188 58% 11%;
+  --foreground: 100 13% 94%;
+  --card: 188 45% 14%;
+  --card-foreground: 100 13% 94%;
+  --popover: 188 45% 14%;
+  --popover-foreground: 100 13% 94%;
+  --muted: 188 35% 16%;
+  --muted-foreground: 171 11% 65%;
+  --border: 188 20% 24%;
+  --input: 188 20% 24%;
+  --primary: 49 55% 58%;
+  --primary-foreground: 188 60% 8%;
+  --primary-cta: 49 55% 58%;
+  --primary-cta-hover: 49 55% 52%;
+  --secondary: 249 30% 35%;
+  --secondary-foreground: 100 13% 94%;
+  --accent: 188 35% 22%;
+  --accent-foreground: 100 13% 94%;
+  --ring: 49 55% 58%;
+  --destructive: 0 72% 55%;
+  --lp-gold: hsl(49 60% 65%);
+  --lp-deep: hsl(188 70% 8%);
+  --lp-deep-ink: hsl(100 13% 94%);
+  --lp-deep-muted: hsl(171 11% 68%);
+  --lp-lilac: hsl(249 35% 32%);
+  --lp-lilac-ink: hsl(100 13% 94%);
 }
 
-@keyframes slide-in-left {
-  from {
-    opacity: 0;
-    transform: translateX(-32px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.landing-page h1 {
+  font-size: clamp(2.375rem, 5vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
 }
 
-@keyframes slide-in-right {
-  from {
-    opacity: 0;
-    transform: translateX(32px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.landing-page h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
 }
 
-@keyframes scale-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.landing-page p {
+  font-size: 1rem;
+  max-width: 62ch;
 }
 
-@keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
-  }
-  50% {
-    box-shadow: 0 0 0 8px hsl(var(--primary) / 0);
-  }
+html:has(.landing-page) {
+  scroll-behavior: smooth;
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
+.lp-header {
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--background) / 0.86);
+  backdrop-filter: blur(12px);
 }
 
-.animate-fade-up {
-  animation: fade-up 0.6s ease-out both;
-}
-
-.animate-fade-in {
-  animation: fade-in 0.5s ease-out both;
-}
-
-.animate-slide-in-left {
-  animation: slide-in-left 0.6s ease-out both;
-}
-
-.animate-slide-in-right {
-  animation: slide-in-right 0.6s ease-out both;
-}
-
-.animate-scale-in {
-  animation: scale-in 0.5s ease-out both;
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-/* Stagger delays */
-.delay-100 {
-  animation-delay: 100ms;
-}
-.delay-200 {
-  animation-delay: 200ms;
-}
-.delay-300 {
-  animation-delay: 300ms;
-}
-.delay-400 {
-  animation-delay: 400ms;
-}
-.delay-500 {
-  animation-delay: 500ms;
-}
-.delay-600 {
-  animation-delay: 600ms;
-}
-.delay-700 {
-  animation-delay: 700ms;
-}
-.delay-800 {
-  animation-delay: 800ms;
-}
-
-/* Scroll-triggered (hidden by default, revealed by JS) */
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Feature card hover */
-.feature-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.feature-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px hsl(var(--primary) / 0.08);
-  border-color: hsl(var(--primary) / 0.3);
-}
-
-/* Pricing card highlight */
-.pricing-highlight {
-  position: relative;
-  border: 2px solid hsl(var(--primary));
-  box-shadow: 0 8px 32px hsl(var(--primary) / 0.15);
-}
-
-.pricing-highlight::before {
-  content: "";
+.lp-progress {
   position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, hsl(var(--primary) / 0.1), transparent 50%);
-  pointer-events: none;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--lp-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
 }
 
-/* Testimonial card */
-.testimonial-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* Decorative scroll progress. Progressive enhancement: no fallback in browsers
+   without scroll timelines, and no animation at all under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes lp-progress {
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .lp-progress {
+      animation: lp-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
 }
 
-.testimonial-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px hsl(0 0% 0% / 0.06);
+.lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: hsl(var(--foreground));
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
 }
 
-.dark .testimonial-card:hover {
-  box-shadow: 0 4px 16px hsl(0 0% 100% / 0.03);
+.lp-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--primary-cta));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.875rem;
+  font-weight: 800;
 }
 
-/* Pain point item */
-.pain-item {
-  transition: background-color 0.2s ease, transform 0.2s ease;
+.lp-nav-link {
+  border-bottom: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  transition: color 0.15s ease;
 }
 
-.pain-item:hover {
-  background-color: hsl(var(--destructive) / 0.05);
-  transform: translateX(4px);
+.lp-nav-link:hover {
+  color: hsl(var(--foreground));
 }
 
-/* CTA gradient */
-.cta-gradient {
-  background: linear-gradient(135deg, hsl(var(--primary)), hsl(217 91% 60%));
+.lp-eyebrow {
+  color: var(--lp-gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lp-eyebrow-light {
+  color: hsl(49 60% 68%);
+}
+
+.lp-accent-word {
+  color: var(--lp-gold);
+}
+
+.lp-hero {
   position: relative;
   overflow: hidden;
+  background: radial-gradient(60% 55% at 50% 0%, hsl(49 60% 70% / 0.14), transparent 70%);
 }
 
-.cta-gradient::before {
+.lp-hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 30% 50%, hsl(0 0% 100% / 0.1), transparent 60%);
+  background-image: linear-gradient(to right, hsl(var(--border) / 0.7) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 68%);
+  mask-image: linear-gradient(to bottom, #000, transparent 68%);
   pointer-events: none;
 }
 
-/* Hero mockup glow */
-.mockup-glow {
-  box-shadow: 0 0 0 1px hsl(var(--border)), 0 20px 60px -12px hsl(var(--primary) / 0.15), 0 8px 24px
-    -8px hsl(0 0% 0% / 0.1);
+.lp-hero > * {
+  position: relative;
+  z-index: 1;
 }
 
-.dark .mockup-glow {
-  box-shadow: 0 0 0 1px hsl(var(--border)), 0 20px 60px -12px hsl(var(--primary) / 0.2), 0 8px 24px
-    -8px hsl(0 0% 100% / 0.03);
+.lp-trust {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
 }
 
-/* Scroll indicator bounce */
-@keyframes bounce-down {
-  0%,
-  100% {
-    transform: translateY(0);
+.lp-trust svg {
+  color: var(--lp-gold);
+}
+
+.lp-shot {
+  position: relative;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  overflow: hidden;
+  background: hsl(var(--card));
+  box-shadow: 0 30px 60px -35px hsl(188 58% 14% / 0.45), 0 8px 24px -18px hsl(0 0% 0% / 0.3);
+}
+
+.lp-shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.lp-shot-bar span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: hsl(var(--border));
+}
+
+.lp-shot-bar p {
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+
+.lp-float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  background: hsl(var(--card));
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px -18px hsl(0 0% 0% / 0.45);
+}
+
+.lp-float-left {
+  left: 1.5rem;
+  bottom: 2.5rem;
+}
+
+.lp-float-right {
+  right: 1.5rem;
+  top: 5rem;
+}
+
+.lp-float-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: hsl(142 60% 40%);
+}
+
+.lp-caption {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+}
+
+@media (max-width: 767px) {
+  .lp-float {
+    display: none;
   }
-  50% {
-    transform: translateY(6px);
+}
+
+.lp-statement {
+  border-top: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.lp-metric {
+  border-top: 2px solid hsl(var(--foreground));
+  padding-top: 1rem;
+}
+
+.lp-metric-value {
+  color: hsl(var(--foreground));
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.lp-metric-label {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.lp-panel {
+  background: hsl(var(--muted));
+  border: 1px solid hsl(var(--border));
+}
+
+.lp-panel p {
+  color: hsl(var(--foreground));
+}
+
+.lp-danger {
+  color: hsl(var(--destructive));
+}
+
+.lp-feature-group {
+  background: hsl(var(--card));
+}
+
+.lp-feature-group:nth-child(2) {
+  background: hsl(var(--muted));
+}
+
+.lp-feature-icon {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.lp-muted {
+  color: hsl(var(--muted-foreground));
+}
+
+.lp-steps-line {
+  position: absolute;
+  top: 1.75rem;
+  left: 0;
+  right: 0;
+  background: hsl(var(--border));
+}
+
+.lp-step-icon {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+
+.lp-step-number {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--lp-gold);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+.lp-pricing {
+  background: var(--lp-deep);
+  color: var(--lp-deep-ink);
+}
+
+.lp-pricing h2,
+.lp-pricing h3 {
+  color: var(--lp-deep-ink);
+}
+
+.lp-pricing p {
+  color: var(--lp-deep-muted);
+}
+
+.lp-plan {
+  background: hsl(188 40% 17%);
+  border-color: hsl(188 25% 28%);
+  color: var(--lp-deep-ink);
+}
+
+.lp-plan-highlight {
+  background: var(--lp-lilac);
+  border-color: var(--lp-lilac);
+  color: var(--lp-lilac-ink);
+}
+
+.lp-plan-highlight h3,
+.lp-plan-highlight .lp-plan-price,
+.lp-plan-highlight .lp-plan-desc,
+.lp-plan-highlight li {
+  color: var(--lp-lilac-ink);
+}
+
+.lp-plan-badge {
+  background: hsl(49 50% 60% / 0.18);
+  color: hsl(49 65% 74%);
+}
+
+.lp-plan-highlight .lp-plan-badge {
+  color: hsl(49 47% 32%);
+}
+
+.lp-plan-period {
+  opacity: 0.7;
+}
+
+.lp-plan-desc {
+  color: var(--lp-deep-muted);
+}
+
+.lp-plan-check {
+  color: var(--lp-gold);
+}
+
+/* Outline buttons inherit the light text of the dark pricing block; force the
+   deep ink so the label stays legible on the cream button surface. */
+.lp-plan .btn-press {
+  color: hsl(188 63% 13%);
+}
+
+.lp-plan-highlight .btn-press {
+  color: var(--lp-lilac-ink);
+}
+
+.lp-faq {
+  border-top: 1px solid hsl(var(--border));
+}
+
+.lp-faq-item {
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.lp-faq-item summary {
+  list-style: none;
+  color: hsl(var(--foreground));
+}
+
+.lp-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq-item summary::after {
+  content: "+";
+  float: right;
+  color: var(--lp-gold);
+}
+
+.lp-faq-item[open] summary::after {
+  content: "−";
+}
+
+.lp-faq p {
+  color: hsl(var(--muted-foreground));
+}
+
+.lp-cta {
+  --glow-x: 50%;
+  --glow-y: 50%;
+  position: relative;
+  overflow: hidden;
+  background: var(--lp-deep);
+  color: var(--lp-deep-ink);
+}
+
+.lp-cta h2 {
+  color: var(--lp-deep-ink);
+}
+
+.lp-cta p {
+  color: var(--lp-deep-muted);
+}
+
+.lp-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      30rem 22rem at var(--glow-x) var(--glow-y),
+      hsl(49 60% 60% / 0.22),
+      transparent 70%
+    ), radial-gradient(20rem 18rem at 85% 20%, hsl(249 70% 70% / 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.lp-cta > * {
+  position: relative;
+  z-index: 1;
+}
+
+.lp-cta-button {
+  background: var(--lp-lilac) !important;
+  color: var(--lp-lilac-ink) !important;
+}
+
+.lp-footer {
+  border-top: 1px solid hsl(var(--border));
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.lp-footer-title {
+  color: hsl(var(--foreground));
+}
+
+.lp-footer-link {
+  color: hsl(var(--muted-foreground));
+  transition: color 0.15s ease;
+}
+
+.lp-footer-link:hover {
+  color: hsl(var(--foreground));
+}
+
+.lp-footer-bottom {
+  border-color: hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+}
+
+/* App shell: rail teal profundo, superficies de papel y acento oro. */
+.app-shell-root {
+  background: hsl(var(--background));
+}
+
+.app-side {
+  background: var(--brand-deep);
+  color: var(--brand-deep-ink);
+  border-right: 1px solid hsl(188 25% 20%);
+}
+
+.app-side .border-t {
+  border-color: hsl(188 25% 22%);
+}
+
+.app-side-brand {
+  color: var(--brand-deep-ink);
+}
+
+.app-side-mark {
+  background: var(--brand-gold);
+  color: hsl(188 63% 13%);
+}
+
+.app-nav-label {
+  color: hsl(171 15% 62%);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.app-nav-item {
+  border-left: 2px solid transparent;
+  border-radius: 0.5rem;
+  color: var(--brand-deep-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-nav-item:hover {
+  background: hsl(188 30% 18%);
+  color: var(--brand-deep-ink);
+}
+
+.app-nav-active,
+.app-nav-active:hover {
+  background: hsl(49 47% 30% / 0.22);
+  border-left-color: var(--brand-gold);
+  color: hsl(49 60% 72%);
+  font-weight: 700;
+}
+
+.app-side-user {
+  color: var(--brand-deep-muted);
+}
+
+.app-topbar {
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+}
+
+.app-avatar {
+  background: var(--brand-lilac);
+  color: var(--brand-lilac-ink);
+}
+
+.app-dashboard h1 {
+  font-size: clamp(1.75rem, 2.5vw, 2.125rem);
+  letter-spacing: -0.035em;
+}
+
+.app-dashboard-eyebrow {
+  color: var(--brand-gold);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.app-kpi-good {
+  background: hsl(152 55% 38% / 0.12);
+  color: hsl(152 55% 32%);
+}
+
+.app-kpi-gold {
+  background: hsl(49 47% 30% / 0.12);
+  color: var(--brand-gold);
+}
+
+.app-kpi-lilac {
+  background: hsl(249 60% 76% / 0.3);
+  color: hsl(249 45% 35%);
+}
+
+.dark .app-kpi-good {
+  color: hsl(152 45% 62%);
+}
+
+.dark .app-kpi-lilac {
+  color: hsl(249 45% 78%);
+}
+
+/* 404: misma voz que la landing, sin dependencias nuevas. */
+.not-found-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2rem 1.25rem;
+  background: radial-gradient(60% 55% at 50% 0%, hsl(49 47% 30% / 0.1), transparent 70%),
+    hsl(var(--background));
+}
+
+.not-found-card {
+  width: 100%;
+  max-width: 34rem;
+  text-align: center;
+}
+
+.not-found-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: hsl(var(--foreground));
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.not-found-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--primary-cta));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.875rem;
+}
+
+.not-found-code {
+  margin-top: 2.5rem;
+  color: var(--brand-gold);
+  font-size: clamp(5rem, 14vw, 9rem);
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  line-height: 1;
+}
+
+.not-found-card h1 {
+  margin-top: 1rem;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  letter-spacing: -0.035em;
+}
+
+.not-found-copy {
+  max-width: 30rem;
+  margin: 0.75rem auto 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 1rem;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.not-found-foot {
+  margin-top: 2.5rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Auth: split editorial compartido por login y signup. */
+.auth-shell {
+  min-height: 100vh;
+  background: hsl(var(--background));
+}
+
+.auth-story {
+  position: relative;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 3.5rem;
+  border-right: 1px solid hsl(var(--border));
+  background: radial-gradient(70% 60% at 20% 10%, hsl(49 47% 30% / 0.1), transparent 70%),
+    hsl(var(--background));
+}
+
+.auth-story::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, hsl(var(--border) / 0.7) 1px, transparent 1px);
+  background-size: 110px 100%;
+  -webkit-mask-image: linear-gradient(to right, #000, transparent);
+  mask-image: linear-gradient(to right, #000, transparent);
+  pointer-events: none;
+}
+
+.auth-story-inner {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auth-story-inner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-brand,
+.auth-card-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: hsl(var(--foreground));
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.auth-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--primary-cta));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.auth-story h1 {
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.auth-story-copy > p:not(.auth-eyebrow) {
+  max-width: 30rem;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.auth-eyebrow {
+  color: var(--brand-gold);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.auth-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.auth-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  background: hsl(var(--card) / 0.7);
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.auth-chip-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: var(--brand-gold);
+}
+
+.auth-note {
+  max-width: 26rem;
+  border-top: 2px solid hsl(var(--foreground));
+  padding-top: 1rem;
+}
+
+.auth-note b {
+  font-size: 1rem;
+}
+
+.auth-note p {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+}
+
+.auth-form-side {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2.5rem 1.25rem;
+  background: hsl(var(--card));
+}
+
+.auth-toggle {
+  position: absolute;
+  right: 1.25rem;
+  top: 1.25rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 25rem;
+}
+
+.auth-card-brand {
+  display: flex;
+  margin-bottom: 1.5rem;
+}
+
+.auth-card h2 {
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+}
+
+.auth-card > p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.auth-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.auth-footer a {
+  color: var(--brand-gold);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 1024px) {
+  .auth-shell {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .auth-story {
+    display: flex;
+  }
+
+  .auth-card-brand {
+    display: none;
   }
 }
 
-.animate-bounce-down {
-  animation: bounce-down 1.5s ease-in-out infinite;
+/* Feedback táctil al pulsar (§4.5 Interactive UI States). */
+.btn-press {
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease,
+    border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-press:active {
+  transform: scale(0.98);
+}
+
+/* Cifras: monoespaciada con números tabulares, como en el producto. */
+.num {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }

@@ -208,7 +208,12 @@ export default function DashboardPage() {
   const serieTotal = chartData.reduce((acc, d) => acc + d.ventas, 0);
 
   return (
-    <div className="flex flex-col gap-4 p-4 sm:gap-6 sm:p-6">
+    <div className="app-dashboard flex flex-col gap-4 p-4 sm:gap-6 sm:p-6">
+      <div>
+        <p className="app-dashboard-eyebrow">RESUMEN DE HOY</p>
+        <h1>Dashboard</h1>
+      </div>
+
       {/* Stat cards */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         {kpisLoading ? (
@@ -225,27 +230,27 @@ export default function DashboardPage() {
               title="Ventas del Dia"
               value={kpis ? formatPEN(kpis.todaySales) : formatPEN(0)}
               icon={TrendingUp}
-              iconColor="bg-emerald-500/10"
+              iconColor="app-kpi-good"
               link="/app/reportes"
             />
             <StatCard
               title="Tickets Emitidos"
               value={kpis?.todayTransactions?.toString() ?? '0'}
               icon={FileText}
-              iconColor="bg-primary/10"
+              iconColor="app-kpi-gold"
             />
             <StatCard
               title="Stock Critico"
               value={kpis?.lowStockProducts?.toString()?.padStart(2, '0') ?? '00'}
               icon={AlertTriangle}
-              iconColor="bg-amber-500/10"
+              iconColor="app-kpi-gold"
               link="/app/inventario"
             />
             <StatCard
               title="Clientes Activos"
               value={kpis?.activeCustomers?.toString() ?? '0'}
               icon={Wallet}
-              iconColor="bg-cyan-500/10"
+              iconColor="app-kpi-lilac"
               link="/app/clientes"
             />
           </>
@@ -352,7 +357,10 @@ export default function DashboardPage() {
                       paddingAngle={2}
                     >
                       {paymentData.map((entry) => (
-                        <Cell key={entry.method} fill={PAYMENT_COLORS[entry.method] ?? '#6366f1'} />
+                        <Cell
+                          key={entry.method}
+                          fill={PAYMENT_COLORS[entry.method] ?? 'hsl(var(--chart-1))'}
+                        />
                       ))}
                     </Pie>
                     <Tooltip
@@ -475,8 +483,8 @@ export default function DashboardPage() {
             href="/app/reportes"
             className="flex items-center gap-3 rounded-lg bg-muted p-3 transition-colors hover:bg-muted/80"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-              <FileText className="h-5 w-5 text-primary" />
+            <div className="app-kpi-gold flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
+              <FileText className="h-5 w-5" />
             </div>
             <div>
               <p className="text-sm font-medium">Ver Reportes</p>
@@ -488,8 +496,8 @@ export default function DashboardPage() {
             href="/app/inventario"
             className="flex items-center gap-3 rounded-lg bg-muted p-3 transition-colors hover:bg-muted/80"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/10">
-              <AlertTriangle className="h-5 w-5 text-amber-400" />
+            <div className="app-kpi-gold flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
+              <AlertTriangle className="h-5 w-5" />
             </div>
             <div>
               <p className="text-sm font-medium">Stock Critico</p>
@@ -503,8 +511,8 @@ export default function DashboardPage() {
             href="/app/clientes"
             className="flex items-center gap-3 rounded-lg bg-muted p-3 transition-colors hover:bg-muted/80"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10">
-              <Wallet className="h-5 w-5 text-cyan-400" />
+            <div className="app-kpi-lilac flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
+              <Wallet className="h-5 w-5" />
             </div>
             <div>
               <p className="text-sm font-medium">Gestionar Clientes</p>

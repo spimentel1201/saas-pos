@@ -54,7 +54,7 @@ export function TopBar({ onMenuToggle }: TopBarProps) {
     .toUpperCase();
 
   return (
-    <header className="flex h-14 items-center gap-2 bg-card px-3 sm:h-16 sm:gap-4 sm:px-6">
+    <header className="app-topbar flex h-14 items-center gap-2 px-3 sm:h-16 sm:gap-4 sm:px-6">
       {/* Mobile menu button */}
       {onMenuToggle && (
         <Button variant="ghost" size="icon" className="shrink-0 md:hidden" onClick={onMenuToggle}>
@@ -149,7 +149,7 @@ export function TopBar({ onMenuToggle }: TopBarProps) {
             </p>
           </div>
           <Avatar className="h-8 w-8 sm:h-9 sm:w-9">
-            <AvatarFallback className="bg-primary/20 text-primary text-xs" suppressHydrationWarning>
+            <AvatarFallback className="app-avatar text-xs" suppressHydrationWarning>
               {initials}
             </AvatarFallback>
           </Avatar>

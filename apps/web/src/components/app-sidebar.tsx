@@ -107,43 +107,60 @@ export function AppSidebar({ tenantSlug }: AppSidebarProps) {
       href: tenantSlug ? `/app/${tenantSlug}${item.href.replace('/app', '')}` : item.href,
     }));
 
+  const operationPaths = ['/app', '/app/pos', '/app/catalogo', '/app/inventario', '/app/caja'];
+  const groups = [
+    {
+      label: 'Operación',
+      items: items.filter((item) => operationPaths.includes(item.originalHref)),
+    },
+    {
+      label: 'Gestión',
+      items: items.filter((item) => !operationPaths.includes(item.originalHref)),
+    },
+  ];
+
   return (
-    <aside className="flex h-full w-64 flex-col bg-muted" suppressHydrationWarning>
+    <aside className="app-side flex h-full w-64 flex-col" suppressHydrationWarning>
       {/* Logo */}
-      <div className="flex items-center gap-3 px-5 py-5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/20">
-          <Store className="h-4 w-4 text-primary" />
+      <div className="app-side-brand flex items-center gap-3 px-5 py-5">
+        <div className="app-side-mark flex h-8 w-8 items-center justify-center rounded-lg">
+          <Store className="h-4 w-4" />
         </div>
-        <span className="text-base font-semibold text-foreground">{businessName}</span>
+        <span className="text-base font-semibold">{businessName}</span>
       </div>
 
       {/* Navigation */}
       <ScrollArea className="flex-1 px-3 py-2">
         <nav className="flex flex-col gap-1">
-          {items.map((item) => {
-            const Icon = item.icon;
-            const isRoot = item.originalHref === '/app';
-            const active = isRoot
-              ? pathname === item.href || pathname === `${item.href}/`
-              : pathname === item.href || pathname.startsWith(`${item.href}/`);
+          {groups.map((group) =>
+            group.items.length === 0 ? null : (
+              <div key={group.label} className="flex flex-col gap-1">
+                <p className="app-nav-label px-3 pb-1 pt-3">{group.label}</p>
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const isRoot = item.originalHref === '/app';
+                  const active = isRoot
+                    ? pathname === item.href || pathname === `${item.href}/`
+                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                suppressHydrationWarning
-                className={cn(
-                  'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all',
-                  active
-                    ? 'bg-primary/10 text-primary border-l-2 border-primary'
-                    : 'text-muted-foreground hover:bg-muted hover:text-foreground border-l-2 border-transparent',
-                )}
-              >
-                <Icon className="h-4 w-4" />
-                {item.label}
-              </Link>
-            );
-          })}
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      suppressHydrationWarning
+                      className={cn(
+                        'app-nav-item flex items-center gap-3 px-3 py-2.5',
+                        active && 'app-nav-active',
+                      )}
+                    >
+                      <Icon className="h-4 w-4" />
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            ),
+          )}
         </nav>
       </ScrollArea>
 
@@ -154,7 +171,7 @@ export function AppSidebar({ tenantSlug }: AppSidebarProps) {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="app-side-user flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-[hsl(188_30%_18%)] hover:text-[var(--brand-deep-ink)]"
           >
             <LogOut className="h-4 w-4" />
             Salir

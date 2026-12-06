@@ -239,7 +239,6 @@ export function CheckoutSuccess({
         onOpenChange={setShowPreview}
         config={receiptConfig}
         data={receiptData}
-        onPrint={handlePrint}
       />
     </>
   );

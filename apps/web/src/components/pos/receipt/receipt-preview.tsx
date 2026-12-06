@@ -12,7 +12,6 @@ interface ReceiptPreviewProps {
   onOpenChange: (open: boolean) => void;
   config: ReceiptConfig;
   data: ReceiptData;
-  onPrint: () => void;
 }
 
 const RECEIT_CSS = `
@@ -38,9 +37,10 @@ const RECEIT_CSS = `
   .receipt-separator { border: none; border-top: 1px dashed #000; margin: 4px 0; }
   .receipt-items { margin: 4px 0; }
   .receipt-item { margin-bottom: 3px; }
-  .receipt-item-row { display: flex; justify-content: space-between; align-items: baseline; }
-  .receipt-item-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .receipt-item-qty-price { flex-shrink: 0; margin-left: 2mm; }
+  .receipt-item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+  .receipt-item-qty-price { flex-shrink: 0; }
+  .receipt-item-total { flex-shrink: 0; font-weight: bold; }
+  .receipt-item-name { white-space: pre-wrap; word-break: break-word; }
   .receipt-item-sub { font-size: 8px; color: #444; }
   .receipt-totals { margin: 4px 0; }
   .receipt-total-row { display: flex; justify-content: space-between; font-size: 9px; }
@@ -57,7 +57,7 @@ const RECEIT_CSS = `
   }
 `;
 
-export function ReceiptPreview({ open, onOpenChange, config, data, onPrint }: ReceiptPreviewProps) {
+export function ReceiptPreview({ open, onOpenChange, config, data }: ReceiptPreviewProps) {
   const [width, setWidth] = useState<ReceiptWidth>(config.width);
   const previewRef = useRef<HTMLDivElement>(null);
 
