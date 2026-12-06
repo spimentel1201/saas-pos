@@ -1,5 +1,6 @@
 ﻿import { Module } from '@nestjs/common';
 import { TenantContextModule } from '../../shared/infrastructure/multi-tenant/tenant-context.module.js';
+import { ConfigurationModule } from '../configuration/configuration.module.js';
 import { MvRefreshService } from './application/services/mv-refresh.service.js';
 import { CashReportUseCases } from './application/use-cases/cash-report.use-case.js';
 import { CategorySalesUseCases } from './application/use-cases/category-sales.use-case.js';
@@ -13,7 +14,7 @@ import { PrismaReportsRepository } from './infrastructure/repositories/prisma-re
 import { REPORTS_REPO } from './reports.tokens.js';
 
 @Module({
-  imports: [TenantContextModule],
+  imports: [TenantContextModule, ConfigurationModule],
   controllers: [ReportsController],
   providers: [
     DashboardUseCases,

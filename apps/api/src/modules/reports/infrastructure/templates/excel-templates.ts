@@ -3,6 +3,8 @@ import type {
   CategorySalesReport,
   DailySalesReport,
   InventoryValuationReport,
+  PaymentMethodReport,
+  TopProduct,
 } from '../../domain/entities/report.entities.js';
 
 async function createWorkbook(title: string): Promise<{
@@ -115,6 +117,42 @@ export async function inventoryValuationTemplate(
   }
 
   setColumnWidths(sheet, 18);
+  return workbook;
+}
+
+export async function productSalesTemplate(
+  data: TopProduct[],
+): Promise<import('exceljs').Workbook> {
+  const { workbook, sheet } = await createWorkbook('Top Productos');
+
+  setHeaders(sheet, ['Producto', 'Unidades Vendidas', 'Total Ventas']);
+
+  for (let i = 0; i < data.length; i++) {
+    const row = data[i];
+    if (row) {
+      sheet.getRow(4 + i).values = [row.productName, row.totalSold, row.totalRevenue];
+    }
+  }
+
+  setColumnWidths(sheet, 22);
+  return workbook;
+}
+
+export async function paymentMethodTemplate(
+  data: PaymentMethodReport[],
+): Promise<import('exceljs').Workbook> {
+  const { workbook, sheet } = await createWorkbook('Ventas por Metodo de Pago');
+
+  setHeaders(sheet, ['Metodo', 'Transacciones', 'Total']);
+
+  for (let i = 0; i < data.length; i++) {
+    const row = data[i];
+    if (row) {
+      sheet.getRow(4 + i).values = [row.methodName, row.transactions, row.totalAmount];
+    }
+  }
+
+  setColumnWidths(sheet, 22);
   return workbook;
 }
 

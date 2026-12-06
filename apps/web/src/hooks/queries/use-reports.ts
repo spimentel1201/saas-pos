@@ -204,27 +204,40 @@ export function useCashReport(filter: ReportFilter = {}) {
 
 // ---- Export ----
 
-export function getReportExportUrl(type: string, filter: ReportFilter = {}): string {
+type ReportFormat = 'xlsx' | 'pdf';
+
+const REPORT_BASE_NAMES: Record<string, string> = {
+  'daily-sales': 'ventas-diarias',
+  'by-category': 'ventas-por-categoria',
+  'by-product': 'top-productos',
+  'by-payment': 'ventas-por-metodo',
+  inventory: 'inventario-valorizado',
+  cash: 'reporte-caja',
+};
+
+function getReportExportUrl(
+  type: string,
+  filter: ReportFilter = {},
+  format: ReportFormat = 'xlsx',
+): string {
   const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000/api/v1';
   const params = new URLSearchParams();
   if (filter.branchId) params.set('branchId', filter.branchId);
   if (filter.from) params.set('from', filter.from);
   if (filter.to) params.set('to', filter.to);
   const qs = params.toString();
-  return `${API_BASE}/reports/export/${type}${qs ? `?${qs}` : ''}`;
+  const endpoint = format === 'pdf' ? 'pdf' : 'export';
+  return `${API_BASE}/reports/${endpoint}/${type}${qs ? `?${qs}` : ''}`;
 }
 
-const REPORT_FILENAMES: Record<string, string> = {
-  'daily-sales': 'ventas-diarias.xlsx',
-  'by-category': 'ventas-por-categoria.xlsx',
-  inventory: 'inventario-valorizado.xlsx',
-  cash: 'reporte-caja.xlsx',
-};
-
-export async function downloadReport(type: string, filter: ReportFilter = {}): Promise<void> {
+async function downloadReportFile(
+  type: string,
+  filter: ReportFilter,
+  format: ReportFormat,
+): Promise<void> {
   const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000/api/v1';
   const { accessToken, refreshToken, tenantSlug, setTokens } = useAuthStore.getState();
-  const url = getReportExportUrl(type, filter);
+  const url = getReportExportUrl(type, filter, format);
 
   const headers: Record<string, string> = {};
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
@@ -266,10 +279,18 @@ export async function downloadReport(type: string, filter: ReportFilter = {}): P
   }
 
   const blob = await res.blob();
-  const filename = REPORT_FILENAMES[type] || `reporte-${type}.xlsx`;
+  const base = REPORT_BASE_NAMES[type] ?? `reporte-${type}`;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = filename;
+  a.download = `${base}.${format}`;
   a.click();
   URL.revokeObjectURL(a.href);
+}
+
+export function downloadReport(type: string, filter: ReportFilter = {}): Promise<void> {
+  return downloadReportFile(type, filter, 'xlsx');
+}
+
+export function downloadReportPdf(type: string, filter: ReportFilter = {}): Promise<void> {
+  return downloadReportFile(type, filter, 'pdf');
 }

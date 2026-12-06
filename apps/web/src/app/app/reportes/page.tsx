@@ -9,16 +9,38 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   type ReportFilter,
   downloadReport,
+  downloadReportPdf,
   useCashReport,
   useDailySales,
   useInventoryValuation,
   useSalesByCategory,
   useSalesByProduct,
 } from '@/hooks/queries/use-reports';
-import { formatPEN } from '@/lib/formatters';
+import { date, formatPEN } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { BarChart3, Download, FileText, Package, TrendingUp, Wallet } from 'lucide-react';
 import { useState } from 'react';
+
+function ExportButtons({
+  type,
+  filter = {},
+}: {
+  type: string;
+  filter?: ReportFilter;
+}) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button variant="outline" size="sm" onClick={() => downloadReport(type, filter)}>
+        <Download className="mr-1 h-3 w-3" />
+        Excel
+      </Button>
+      <Button variant="outline" size="sm" onClick={() => downloadReportPdf(type, filter)}>
+        <FileText className="mr-1 h-3 w-3" />
+        PDF
+      </Button>
+    </div>
+  );
+}
 
 function DateFilter({
   onChange,
@@ -34,15 +56,6 @@ function DateFilter({
     onChange({ from: from || undefined, to: to || undefined });
   };
 
-  const handleExport = () => {
-    if (exportType) {
-      downloadReport(exportType, {
-        from: from || undefined,
-        to: to || undefined,
-      });
-    }
-  };
-
   return (
     <div className="flex flex-col gap-2">
       <div className="flex gap-2">
@@ -50,6 +63,7 @@ function DateFilter({
           <Label className="mb-1 block text-[10px] text-muted-foreground">Desde</Label>
           <Input
             type="date"
+            lang="es-PE"
             value={from}
             onChange={(e) => setFrom(e.target.value)}
             className="h-9 w-full text-xs"
@@ -59,21 +73,22 @@ function DateFilter({
           <Label className="mb-1 block text-[10px] text-muted-foreground">Hasta</Label>
           <Input
             type="date"
+            lang="es-PE"
             value={to}
             onChange={(e) => setTo(e.target.value)}
             className="h-9 w-full text-xs"
           />
         </div>
       </div>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" onClick={apply} className="flex-1">
           Aplicar
         </Button>
         {exportType && (
-          <Button variant="outline" size="sm" onClick={handleExport}>
-            <Download className="mr-1 h-3 w-3" />
-            Excel
-          </Button>
+          <ExportButtons
+            type={exportType}
+            filter={{ from: from || undefined, to: to || undefined }}
+          />
         )}
       </div>
     </div>
@@ -291,14 +306,14 @@ function CategoryTab() {
 }
 
 function TopProductsTab() {
-  const [filter, setFilter] = useState<ReportFilter>({});
-  const { data, isLoading } = useSalesByProduct(filter);
+  const [appliedFilter, setAppliedFilter] = useState<ReportFilter>({});
+  const { data, isLoading } = useSalesByProduct(appliedFilter);
 
   const rows = (data ?? []).sort((a, b) => b.totalRevenue - a.totalRevenue).slice(0, 20);
 
   return (
     <div className="space-y-3">
-      <DateFilter onChange={setFilter} />
+      <DateFilter onChange={setAppliedFilter} exportType="by-product" />
 
       {isLoading ? (
         <div className="space-y-2">
@@ -379,10 +394,7 @@ function InventoryTab() {
           {rows.length} productos ·{' '}
           <span className="font-semibold text-foreground">{formatPEN(totalValuation)}</span>
         </p>
-        <Button variant="outline" size="sm" onClick={() => downloadReport('inventory', {})}>
-          <Download className="mr-1 h-3 w-3" />
-          Excel
-        </Button>
+        <ExportButtons type="inventory" />
       </div>
 
       {isLoading ? (
@@ -517,7 +529,7 @@ function CashTab() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium">{row.branchName}</p>
-                    <p className="text-xs text-muted-foreground">{row.day}</p>
+                    <p className="text-xs text-muted-foreground">{date(row.day)}</p>
                   </div>
                   <Badge
                     variant="outline"
@@ -563,7 +575,7 @@ function CashTab() {
                 <tbody>
                   {rows.map((row, i) => (
                     <tr key={`${row.day}-${row.branchId}-${i}`} className="border-b last:border-0">
-                      <td className="px-4 py-3 text-sm">{row.day}</td>
+                      <td className="px-4 py-3 text-sm">{date(row.day)}</td>
                       <td className="px-4 py-3 text-sm text-muted-foreground">{row.branchName}</td>
                       <td className="px-4 py-3 text-right text-sm">{row.sessionCount}</td>
                       <td className="px-4 py-3 text-right text-sm font-mono">
