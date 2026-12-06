@@ -126,6 +126,13 @@ const steps = [
 
 const proofShots = [
   {
+    src: '/proof-dashboard.png',
+    alt: 'Salkhi: dashboard con ventas del día, tickets, stock crítico, clientes y gráfico semanal',
+    caption: 'Ventas, tickets, stock y clientes en una sola pantalla',
+    span: 'lg:col-span-12',
+    sizes: '(min-width: 1024px) 95vw, 100vw',
+  },
+  {
     src: '/proof-caja.png',
     alt: 'Salkhi: gestión de caja con sesión abierta, monto de apertura y balance esperado',
     caption: 'Sesiones de caja con apertura, movimientos y arqueo',
@@ -546,7 +553,8 @@ export default function Page() {
               <p className="lp-eyebrow">PRUEBA DE PRODUCTO</p>
               <h2 className="mt-4">Así se ve funcionando</h2>
               <p className="mt-3">
-                Capturas reales con datos de prueba. Así se ve Salkhi en caja, catálogo y reportes.
+                Capturas reales con datos de prueba. Así se ve Salkhi en dashboard, caja, catálogo y
+                reportes.
               </p>
             </Reveal>
 
@@ -558,7 +566,7 @@ export default function Page() {
                       src={shot.src}
                       alt={shot.alt}
                       width={1440}
-                      height={900}
+                      height={600}
                       sizes={shot.sizes}
                       className="h-auto w-full"
                     />
